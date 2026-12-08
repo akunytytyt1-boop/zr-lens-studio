@@ -229,7 +229,7 @@
                 @empty
                     <!-- Item 1: Wisuda Individual / Personal Graduation -->
                     <div class="portfolio-card group relative rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-2xl h-96">
-                        <img src="{{ asset('portfolios/DSC00007.jpg') }}" alt="Wisuda Farah S.Gz & Sidang Munaqosah" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <img src="{{ asset('portfolios/DSC00007.JPG') }}" alt="Wisuda Farah S.Gz & Sidang Munaqosah" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
                             <a href="{{ route('gallery') }}" class="btn-motion w-14 h-14 bg-amber-500 text-neutral-950 font-bold text-3xl rounded-full flex items-center justify-center shadow-lg">+</a>
@@ -242,7 +242,7 @@
 
                     <!-- Item 2: Foto Bersama Wisuda (Harkat Negeri / Poltek Tegal / Univ Peradaban) -->
                     <div class="portfolio-card group relative rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-2xl h-96">
-                        <img src="{{ asset('portfolios/IKH01666.jpg') }}" alt="FotBar Wisuda Harkat Negeri Squad" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <img src="{{ asset('portfolios/IKH01666.JPG') }}" alt="FotBar Wisuda Harkat Negeri Squad" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
                             <a href="{{ route('gallery') }}" class="btn-motion w-14 h-14 bg-amber-500 text-neutral-950 font-bold text-3xl rounded-full flex items-center justify-center shadow-lg">+</a>
@@ -255,7 +255,7 @@
 
                     <!-- Item 3: Dokumentasi Event & Acara PPG -->
                     <div class="portfolio-card group relative rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-2xl h-96">
-                        <img src="{{ asset('portfolios/IKH07667.jpg') }}" alt="Dokumentasi Acara & Audio PPG" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <img src="{{ asset('portfolios/IKH07667.JPG') }}" alt="Dokumentasi Acara & Audio PPG" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
                             <a href="{{ route('gallery') }}" class="btn-motion w-14 h-14 bg-amber-500 text-neutral-950 font-bold text-3xl rounded-full flex items-center justify-center shadow-lg">+</a>
@@ -345,7 +345,7 @@
                 </div>
 
                 <!-- Layanan 2: Fotbar Wisuda & Kelompok -->
-                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH01634.jpg') }}'; activeTitle = 'FotBar Wisuda & Kelompok'"
+                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH01634.JPG') }}'; activeTitle = 'FotBar Wisuda & Kelompok'"
                     class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
                     <div>
                         <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">FotBar Wisuda & Kelompok</h3>
@@ -365,7 +365,7 @@
                 </div>
 
                 <!-- Layanan 4: Pernikahan & Pre-Wedding -->
-                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH07147.jpg') }}'; activeTitle = 'Wedding & Pre-Wedding Sinematik'"
+                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH07147.JPG') }}'; activeTitle = 'Wedding & Pre-Wedding Sinematik'"
                     class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
                     <div>
                         <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Pernikahan & Pre-Wedding</h3>
