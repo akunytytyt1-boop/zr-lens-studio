@@ -48,7 +48,7 @@
             @forelse ($portfolios as $portfolio)
                 <div class="group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-xl">
                     @if($portfolio->image_path)
-                        <img src="{{ asset('storage/' . $portfolio->image_path) }}" alt="{{ $portfolio->title }}" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+                        <img src="{{ asset($portfolio->image_path) }}" alt="{{ $portfolio->title }}" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
                     @else
                         <div class="w-full h-64 flex items-center justify-center text-neutral-600 font-medium bg-neutral-800">Tidak ada gambar</div>
                     @endif
