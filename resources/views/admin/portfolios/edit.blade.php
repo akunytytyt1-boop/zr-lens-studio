@@ -50,7 +50,7 @@
                                 <label for="image" class="flex flex-col items-center justify-center w-full h-64 border-2 border-neutral-300 border-dashed rounded-lg cursor-pointer bg-neutral-50 dark:hover:bg-neutral-800 dark:bg-neutral-800 hover:bg-neutral-100 dark:border-neutral-600 dark:hover:border-neutral-500 transition-all relative overflow-hidden group">
                                     
                                     <!-- Menampilkan gambar yang ada saat ini dari Storage -->
-                                    <img id="image-preview" src="{{ asset('storage/' . $portfolio->image_path) }}" alt="Current Portfolio" class="absolute inset-0 w-full h-full object-cover z-10 group-hover:opacity-30 transition-opacity" />
+                                    <img id="image-preview" src="{{ asset($portfolio->image_path) }}" alt="Current Portfolio" class="absolute inset-0 w-full h-full object-cover z-10 group-hover:opacity-30 transition-opacity" />
                                     
                                     <!-- Ikon timpa (tampil saat di-hover) -->
                                     <div class="flex flex-col items-center justify-center pt-5 pb-6 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 w-full h-full">

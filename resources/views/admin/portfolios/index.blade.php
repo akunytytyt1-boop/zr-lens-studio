@@ -45,7 +45,7 @@
                                     <td class="py-4 px-6">
                                         <div class="w-20 h-20 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 shrink-0 shadow-inner">
                                             @if($portfolio->image_path)
-                                                <img src="{{ asset('storage/' . $portfolio->image_path) }}" alt="{{ $portfolio->title }}" class="w-full h-full object-cover">
+                                                <img src="{{ asset($portfolio->image_path) }}" alt="{{ $portfolio->title }}" class="w-full h-full object-cover">
                                             @else
                                                 <div class="w-full h-full flex items-center justify-center text-xs text-neutral-600 font-medium">No Image</div>
                                             @endif
