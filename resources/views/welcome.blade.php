@@ -335,7 +335,7 @@
                 <div class="lg:col-span-7 space-y-4">
                     
                 <!-- Layanan 1: Wisuda & Sidang Munaqosah -->
-                <div @mouseenter="activeImage = '{{ asset('portfolios/DSC00007.jpg') }}'; activeTitle = 'Wisuda & Sidang Munaqosah'"
+                <div @mouseenter="activeImage = '{{ asset('portfolios/DSC00007.JPG') }}'; activeTitle = 'Wisuda & Sidang Munaqosah'"
                     class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
                     <div>
                         <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Wisuda & Sidang Munaqosah</h3>
@@ -355,7 +355,7 @@
                 </div>
 
                 <!-- Layanan 3: Dokumentasi Event & Edukasi -->
-                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH07667.jpg') }}'; activeTitle = 'Dokumentasi Event & Sekolah'"
+                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH07667.JPG') }}'; activeTitle = 'Dokumentasi Event & Sekolah'"
                     class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
                     <div>
                         <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Dokumentasi Event & Edukasi</h3>
