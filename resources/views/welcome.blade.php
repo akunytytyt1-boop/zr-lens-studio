@@ -134,7 +134,7 @@
                 <div class="lg:col-span-6 flex justify-center order-1 lg:order-2">
                     <div class="hero-oval-frame relative w-72 sm:w-80 lg:w-96 h-[420px] sm:h-[480px] rounded-[120px] p-2 bg-gradient-to-b from-amber-500/40 via-neutral-800 to-amber-900/20 shadow-[0_0_50px_rgba(217,119,6,0.25)]">
                         <div class="w-full h-full rounded-[112px] overflow-hidden relative bg-neutral-900 border border-neutral-800">
-                            <img src="{{ asset('storage/portfolios/PP.jpg') }}" 
+                            <img src="{{ asset('portfolios/PP.jpg') }}" 
                                  alt="Graduation Portrait ZR LENS" 
                                  class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 hover:scale-100">
                             <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-70"></div>
@@ -206,7 +206,7 @@
                 @forelse ($portfolios as $portfolio)
                     <div class="portfolio-card group relative rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-2xl h-96">
                         @if($portfolio->image_path)
-                            <img src="{{ asset('storage/' . $portfolio->image_path) }}" alt="{{ $portfolio->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img src="{{ asset($portfolio->image_path) }}" alt="{{ $portfolio->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         @else
                             <div class="w-full h-full flex items-center justify-center text-neutral-700 bg-neutral-900">Tanpa Gambar</div>
                         @endif
@@ -322,7 +322,7 @@
     <!-- ==========================================
          6. EXPERTISE SECTION (Disesuaikan dengan Kategori Foto Drive)
     =========================================== -->
-    <section id="expertise" class="py-24 bg-neutral-950" x-data="{ activeImage: '{{ asset('storage/portfolios/DSC00007.jpg') }}', activeTitle: 'Wisuda & Sidang Munaqosah' }">
+    <section id="expertise" class="py-24 bg-neutral-950" x-data="{ activeImage: '{{ asset('portfolios/DSC00007.jpg') }}', activeTitle: 'Wisuda & Sidang Munaqosah' }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="mb-16">
@@ -335,7 +335,7 @@
                 <div class="lg:col-span-7 space-y-4">
                     
                 <!-- Layanan 1: Wisuda & Sidang Munaqosah -->
-                <div @mouseenter="activeImage = '{{ asset('storage/portfolios/DSC00007.jpg') }}'; activeTitle = 'Wisuda & Sidang Munaqosah'"
+                <div @mouseenter="activeImage = '{{ asset('portfolios/DSC00007.jpg') }}'; activeTitle = 'Wisuda & Sidang Munaqosah'"
                     class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
                     <div>
                         <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Wisuda & Sidang Munaqosah</h3>
@@ -345,7 +345,7 @@
                 </div>
 
                 <!-- Layanan 2: Fotbar Wisuda & Kelompok -->
-                <div @mouseenter="activeImage = '{{ asset('storage/portfolios/IKH01634.jpg') }}'; activeTitle = 'FotBar Wisuda & Kelompok'"
+                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH01634.jpg') }}'; activeTitle = 'FotBar Wisuda & Kelompok'"
                     class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
                     <div>
                         <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">FotBar Wisuda & Kelompok</h3>
@@ -355,7 +355,7 @@
                 </div>
 
                 <!-- Layanan 3: Dokumentasi Event & Edukasi -->
-                <div @mouseenter="activeImage = '{{ asset('storage/portfolios/IKH07667.jpg') }}'; activeTitle = 'Dokumentasi Event & Sekolah'"
+                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH07667.jpg') }}'; activeTitle = 'Dokumentasi Event & Sekolah'"
                     class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
                     <div>
                         <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Dokumentasi Event & Edukasi</h3>
@@ -365,7 +365,7 @@
                 </div>
 
                 <!-- Layanan 4: Pernikahan & Pre-Wedding -->
-                <div @mouseenter="activeImage = '{{ asset('storage/portfolios/IKH07147.jpg') }}'; activeTitle = 'Wedding & Pre-Wedding Sinematik'"
+                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH07147.jpg') }}'; activeTitle = 'Wedding & Pre-Wedding Sinematik'"
                     class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
                     <div>
                         <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Pernikahan & Pre-Wedding</h3>
@@ -409,7 +409,7 @@
                 
                 <!-- Postingan 1 -->
                 <a href="https://www.instagram.com/p/DghtzbRmKsB/?gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:-rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('storage/portfolios/Alwi - Graduation - UIN Siber Syekh Nurjati Cirebon𝙽𝚘 𝚗𝚘𝚒𝚜𝚎, 𝚓𝚞𝚜𝚝 𝚙𝚘𝚠𝚎𝚛 𝚊𝚗𝚍 𝐮.jpg') }}" alt="Instagram Wisuda 1" class="w-full h-full object-cover">
+                    <img src="{{ asset('portfolios/ig1.jpg') }}" alt="Instagram Wisuda 1" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
@@ -417,7 +417,7 @@
 
                 <!-- Postingan 2 -->
                 <a href="https://www.instagram.com/p/DghtzbRmKsB/?cnvx=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('storage/portfolios/Alwi - Graduation - UIN Siber Syekh Nurjati Cirebon𝙽𝚘 𝚗𝚘𝚒𝚜𝚎, 𝚓𝚞𝚜𝚝 𝚙𝚘𝚠𝚎𝚛 𝚊𝚗𝚍 𝐮(1).jpg') }}" alt="Instagram Wisuda 2" class="w-full h-full object-cover">
+                    <img src="{{ asset('portfolios/ig2.jpg') }}" alt="Instagram Wisuda 2" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
@@ -425,7 +425,7 @@
 
                 <!-- Postingan 3 -->
                 <a href="https://www.instagram.com/p/DgfI-6jGEdh/?fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:-rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('storage/portfolios/Afita - Pre-Graduation - Universitas Harkat Negeri 𝑶𝒏𝒆 𝒔𝒕𝒆𝒑 𝒄𝒍𝒐𝒔𝒆𝒓 𝒕𝒐 𝒂 𝒏𝒆𝒘 𝐮.jpg') }}" alt="Instagram Post 3" class="w-full h-full object-cover">
+                    <img src="{{ asset('portfolios/ig3.jpg') }}" alt="Instagram Post 3" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
@@ -433,7 +433,7 @@
 
                 <!-- Postingan 4 -->
                 <a href="https://www.instagram.com/p/Dgee7_pGO92/?hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('storage/portfolios/Taufik - Munaqosah Session - UIN Siber Syekh Nurjati Cirebon𝐴 𝑚𝑜𝑚𝑒𝑛𝑡 𝑖𝑛 𝑡ℎ𝑒 𝑗𝑜𝑢𝑟𝐮.jpg') }}" alt="Instagram Post 4" class="w-full h-full object-cover">
+                    <img src="{{ asset('portfolios/ig4.jpg') }}" alt="Instagram Post 4" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
@@ -441,7 +441,7 @@
 
                 <!-- Postingan 5 -->
                 <a href="https://www.instagram.com/p/Dgee7_pGO92/?hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:-rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('storage/portfolios/Taufik - Munaqosah Session - UIN Siber Syekh Nurjati Cirebon𝐴 𝑚𝑜𝑚𝑒𝑛𝑡 𝑖𝑛 𝑡ℎ𝑒 𝑗𝑜𝑢𝑟𝐮(1).jpg') }}" alt="Instagram Post 5" class="w-full h-full object-cover">
+                    <img src="{{ asset('portfolios/ig5.jpg') }}" alt="Instagram Post 5" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
