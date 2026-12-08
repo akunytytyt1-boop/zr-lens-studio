@@ -95,6 +95,22 @@
         </div>
     </nav>
 
+    @if(request('status') === 'success')
+        <div class="fixed top-24 inset-x-0 z-40 flex justify-center px-4">
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 8000)"
+                 class="bg-emerald-600 text-white px-6 py-3 rounded-xl shadow-lg text-sm font-semibold">
+                Pembayaran berhasil! Kami akan menghubungi Anda via WhatsApp.
+            </div>
+        </div>
+    @elseif(request('status') === 'pending')
+        <div class="fixed top-24 inset-x-0 z-40 flex justify-center px-4">
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 8000)"
+                 class="bg-amber-600 text-white px-6 py-3 rounded-xl shadow-lg text-sm font-semibold">
+                Pesanan diterima. Silakan selesaikan pembayaran Anda.
+            </div>
+        </div>
+    @endif
+
 
     <!-- ==========================================
          2. HERO SECTION
@@ -322,7 +338,7 @@
     <!-- ==========================================
          6. EXPERTISE SECTION (Disesuaikan dengan Kategori Foto Drive)
     =========================================== -->
-    <section id="expertise" class="py-24 bg-neutral-950" x-data="{ activeImage: '{{ asset('portfolios/DSC00007.jpg') }}', activeTitle: 'Wisuda & Sidang Munaqosah' }">
+    <section id="expertise" class="py-24 bg-neutral-950" x-data="{ activeImage: '{{ asset('portfolios/DSC00007.JPG') }}', activeTitle: 'Wisuda & Sidang Munaqosah' }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="mb-16">

@@ -121,23 +121,19 @@
         </div>
     </div>
     <script>
-    let currentPendingCount = null;
-
+    let lastState = null;
     function checkNewBookings() {
-        fetch("{{ route('admin.bookings.fetch') }}")
-            .then(response => response.json())
+        fetch("{{ route('admin.bookings.fetch') }}", { cache: 'no-store', headers: { 'Accept': 'application/json' } })
+            .then(r => r.json())
             .then(data => {
-                // Jika ini pengecekan pertama atau jumlah booking pending bertambah
-                if (currentPendingCount !== null && data.count > currentPendingCount) {
-                    // Memperbarui isi tabel secara langsung tanpa reload halaman
-                    window.location.reload(); 
-                }
-                currentPendingCount = data.count;
+                const state = data.latest_id + '-' + data.paid + '-' + data.count;
+                if (lastState !== null && state !== lastState) { window.location.reload(); }
+                lastState = state;
             })
-            .catch(error => console.error('Error fetching bookings:', error));
+            .catch(e => console.error('Error fetching bookings:', e));
     }
-
-    // Cek data baru setiap 10 detik
+    checkNewBookings();
     setInterval(checkNewBookings, 10000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNewBookings(); });
 </script>
 </x-app-layout>

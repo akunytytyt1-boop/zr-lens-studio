@@ -45,23 +45,24 @@
         document.getElementById('pay-button').onclick = function () {
             snap.pay('{{ $snapToken }}', {
                 onSuccess: function (result) {
-                    // Update status di database lokal begitu pembayaran di modal sukses
                     fetch("{{ route('booking.mark-as-paid', $booking->id) }}", {
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json",
+                            "Accept": "application/json",
                             "X-CSRF-TOKEN": "{{ csrf_token() }}"
                         }
-                    }).then(() => {
+                    }).finally(() => {
                         window.location.href = "{{ route('home') }}?status=success";
                     });
                 },
                 onPending: function (result) {
-                    alert("Menunggu pembayaran Anda.");
+                    window.location.href = "{{ route('home') }}?status=pending";
                 },
                 onError: function (result) {
                     alert("Pembayaran gagal, silakan coba lagi.");
-                }
+                },
+                onClose: function () { }
             });
         };
     </script>
