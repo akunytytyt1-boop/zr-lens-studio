@@ -74,6 +74,9 @@ class BookingController extends Controller
                 'name'     => substr($package->name, 0, 50),
             ]
         ],
+        'callbacks' => [
+        'finish' => url('/') . '?status=success',
+        ]
     ];
 
     // 4. Generate Snap Token
@@ -110,11 +113,13 @@ class BookingController extends Controller
      * API Polling untuk mengecek total jumlah booking (JSON)
      */
     public function fetchBookings()
-    {
-        return response()->json([
-            'count' => Booking::count()
-        ]);
-    }
+{
+    return response()->json([
+        'count'     => Booking::count(),
+        'latest_id' => Booking::max('id'),
+        'paid'      => Booking::where('payment_status', 'paid')->count(),
+    ])->header('Cache-Control', 'no-store');
+}
     public function markAsPaid(Booking $booking)
 {
     $booking->update([
