@@ -5,38 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZR LENS STUDIO | Graduation & Cinematic Photography</title>
 
-    <!-- Tailwind & App Assets via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Alpine.js (Interaktivitas Expertise Switcher & Hover) -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <!-- 1. Lenis Smooth Scroll -->
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-
-    <!-- 2. GSAP (GreenSock) & ScrollTrigger Plugin -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <!-- 3. Motion (Motion One) -->
     <script src="https://cdn.jsdelivr.net/npm/motion@11/dist/motion.js"></script>
 
     <style>
-        /* Setup Lenis Smooth Scroll */
-        html.lenis, html.lenis body {
-            height: auto;
-        }
-        .lenis.lenis-smooth {
-            scroll-behavior: auto !important;
-        }
-        .lenis.lenis-smooth [data-lenis-prevent] {
-            overscroll-behavior: contain;
-        }
-        .lenis.lenis-stopped {
-            overflow: hidden;
-        }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
 
-        /* Animasi Marquee Running Text */
         @keyframes marquee {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
@@ -46,64 +28,29 @@
             width: 200%;
             animation: marquee 25s linear infinite;
         }
-        .animate-marquee:hover {
-            animation-play-state: paused;
-        }
+        .animate-marquee:hover { animation-play-state: paused; }
 
-        /* Animasi Teks Melingkar Scroll Down */
         @keyframes spin-slow {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
-        .spin-slow {
-            animation: spin-slow 12s linear infinite;
-        }
+        .spin-slow { animation: spin-slow 12s linear infinite; }
     </style>
 </head>
 <body class="font-sans antialiased bg-neutral-950 text-neutral-100 selection:bg-amber-500 selection:text-neutral-950">
 
-    <!-- ==========================================
-         1. NAVBAR / HEADER
-    =========================================== -->
-    <nav class="fixed w-full z-50 bg-neutral-950/85 backdrop-blur-md border-b border-neutral-900 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo Studio -->
-                <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <img src="{{ asset('images/logo.png') }}" alt="ZR LENS STUDIO Logo" class="h-10 w-auto object-contain group-hover:scale-105 transition-transform">
-                </a>
-
-                <!-- Navigation Links -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="text-sm font-medium text-neutral-300 hover:text-amber-500 transition-colors">Profil</a>
-                    <a href="{{ route('gallery') }}" class="text-sm font-medium text-neutral-300 hover:text-amber-500 transition-colors">Portofolio</a>
-                    <a href="#expertise" class="text-sm font-medium text-neutral-300 hover:text-amber-500 transition-colors">Keahlian</a>
-                    <a href="{{ route('services') }}" class="text-sm font-medium text-neutral-300 hover:text-amber-500 transition-colors">Layanan</a>
-                    <a href="#instagram" class="text-sm font-medium text-neutral-300 hover:text-amber-500 transition-colors">Instagram</a>
-
-                    <!--@auth
-                        <a href="{{ route('admin.dashboard') }}" class="text-sm font-bold text-amber-500 hover:text-amber-400 transition-colors">
-                            Dashboard Admin
-                        </a>
-                    @endauth-->
-
-                    <a href="{{ route('booking.create') }}" class="btn-motion px-6 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold tracking-widest uppercase rounded-full transition-all shadow-[0_0_20px_rgba(217,119,6,0.3)] hover:shadow-[0_0_30px_rgba(217,119,6,0.5)]">
-                        Book Now
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <!-- 1. NAVBAR -->
+    @include('partials.navbar')
 
     @if(request('status') === 'success')
-        <div class="fixed top-24 inset-x-0 z-40 flex justify-center px-4">
+        <div class="fixed top-28 md:top-24 inset-x-0 z-40 flex justify-center px-4">
             <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 8000)"
                  class="bg-emerald-600 text-white px-6 py-3 rounded-xl shadow-lg text-sm font-semibold">
                 Pembayaran berhasil! Kami akan menghubungi Anda via WhatsApp.
             </div>
         </div>
     @elseif(request('status') === 'pending')
-        <div class="fixed top-24 inset-x-0 z-40 flex justify-center px-4">
+        <div class="fixed top-28 md:top-24 inset-x-0 z-40 flex justify-center px-4">
             <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 8000)"
                  class="bg-amber-600 text-white px-6 py-3 rounded-xl shadow-lg text-sm font-semibold">
                 Pesanan diterima. Silakan selesaikan pembayaran Anda.
@@ -111,11 +58,8 @@
         </div>
     @endif
 
-
-    <!-- ==========================================
-         2. HERO SECTION
-    =========================================== -->
-    <section class="relative pt-32 pb-20 overflow-hidden min-h-screen flex items-center">
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-36 md:pt-32 pb-20 overflow-hidden min-h-screen flex items-center">
         <div class="absolute inset-0 bg-[radial-gradient(#262626_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -177,15 +121,11 @@
                         <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                     </a>
                 </div>
-
             </div>
         </div>
     </section>
 
-
-    <!-- ==========================================
-         3. MARQUEE TICKER BANNER
-    =========================================== -->
+    <!-- 3. MARQUEE TICKER BANNER -->
     <div class="bg-amber-600 text-neutral-950 py-3 overflow-hidden border-y border-amber-500 font-black tracking-widest uppercase text-sm sm:text-base">
         <div class="animate-marquee whitespace-nowrap">
             <span class="mx-6">• ZR LENS STUDIO</span>
@@ -201,10 +141,7 @@
         </div>
     </div>
 
-
-    <!-- ==========================================
-         4. HIGHLIGHT PORTOFOLIO (Disesuaikan dengan Dokumen Drive & IG)
-    =========================================== -->
+    <!-- 4. HIGHLIGHT PORTOFOLIO -->
     <section class="py-24 bg-neutral-950 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
@@ -219,10 +156,10 @@
             </div>
 
             <div class="portfolio-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                @forelse ($portfolios as $portfolio)
+                @forelse ($portfolios->take(3) as $portfolio)
                     <div class="portfolio-card group relative rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-2xl h-96">
                         @if($portfolio->image_path)
-                            <img src="{{ asset($portfolio->image_path) }}" alt="{{ $portfolio->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img src="{{ asset($portfolio->image_path) }}" alt="{{ $portfolio->title }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         @else
                             <div class="w-full h-full flex items-center justify-center text-neutral-700 bg-neutral-900">Tanpa Gambar</div>
                         @endif
@@ -243,9 +180,8 @@
                         </div>
                     </div>
                 @empty
-                    <!-- Item 1: Wisuda Individual / Personal Graduation -->
                     <div class="portfolio-card group relative rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-2xl h-96">
-                        <img src="{{ asset('portfolios/DSC00007.JPG') }}" alt="Wisuda Farah S.Gz & Sidang Munaqosah" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <img src="{{ asset('portfolios/DSC00007.JPG') }}" alt="Wisuda Farah S.Gz & Sidang Munaqosah" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
                             <a href="{{ route('gallery') }}" class="btn-motion w-14 h-14 bg-amber-500 text-neutral-950 font-bold text-3xl rounded-full flex items-center justify-center shadow-lg">+</a>
@@ -256,9 +192,8 @@
                         </div>
                     </div>
 
-                    <!-- Item 2: Foto Bersama Wisuda (Harkat Negeri / Poltek Tegal / Univ Peradaban) -->
                     <div class="portfolio-card group relative rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-2xl h-96">
-                        <img src="{{ asset('portfolios/IKH01666.JPG') }}" alt="FotBar Wisuda Harkat Negeri Squad" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <img src="{{ asset('portfolios/IKH01666.JPG') }}" alt="FotBar Wisuda Harkat Negeri Squad" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
                             <a href="{{ route('gallery') }}" class="btn-motion w-14 h-14 bg-amber-500 text-neutral-950 font-bold text-3xl rounded-full flex items-center justify-center shadow-lg">+</a>
@@ -269,9 +204,8 @@
                         </div>
                     </div>
 
-                    <!-- Item 3: Dokumentasi Event & Acara PPG -->
                     <div class="portfolio-card group relative rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-800 shadow-2xl h-96">
-                        <img src="{{ asset('portfolios/IKH07667.JPG') }}" alt="Dokumentasi Acara & Audio PPG" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <img src="{{ asset('portfolios/IKH07667.JPG') }}" alt="Dokumentasi Acara & Audio PPG" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
                             <a href="{{ route('gallery') }}" class="btn-motion w-14 h-14 bg-amber-500 text-neutral-950 font-bold text-3xl rounded-full flex items-center justify-center shadow-lg">+</a>
@@ -286,10 +220,7 @@
         </div>
     </section>
 
-
-    <!-- ==========================================
-         5. ABOUT ME
-    =========================================== -->
+    <!-- 5. PROFIL STUDIO (ABOUT ME) -->
     <section id="about" class="py-24 bg-neutral-900 border-y border-neutral-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -334,146 +265,60 @@
         </div>
     </section>
 
-
-    <!-- ==========================================
-         6. EXPERTISE SECTION (Disesuaikan dengan Kategori Foto Drive)
-    =========================================== -->
-    <section id="expertise" class="py-24 bg-neutral-950" x-data="{ activeImage: '{{ asset('portfolios/DSC00007.JPG') }}', activeTitle: 'Wisuda & Sidang Munaqosah' }">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="mb-16">
-                <span class="text-amber-500 text-xs font-bold tracking-[0.25em] uppercase block mb-2">KEAHLIAN KAMI</span>
-                <h2 class="text-3xl sm:text-5xl font-bold text-white">Spesialisasi Layanan</h2>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-7 space-y-4">
-                    
-                <!-- Layanan 1: Wisuda & Sidang Munaqosah -->
-                <div @mouseenter="activeImage = '{{ asset('portfolios/DSC00007.JPG') }}'; activeTitle = 'Wisuda & Sidang Munaqosah'"
-                    class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
-                    <div>
-                        <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Wisuda & Sidang Munaqosah</h3>
-                        <p class="text-neutral-400 text-sm mt-1">Sesi foto personal kelulusan, toga outdoor/studio, dan perayaan kelulusan.</p>
-                    </div>
-                    <span class="text-2xl text-neutral-600 group-hover:text-amber-500 transition-colors">→</span>
-                </div>
-
-                <!-- Layanan 2: Fotbar Wisuda & Kelompok -->
-                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH01634.JPG') }}'; activeTitle = 'FotBar Wisuda & Kelompok'"
-                    class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
-                    <div>
-                        <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">FotBar Wisuda & Kelompok</h3>
-                        <p class="text-neutral-400 text-sm mt-1">Sesi foto grup wisudawan bersama teman angkatan, geng kampus, dan keluarga.</p>
-                    </div>
-                    <span class="text-2xl text-neutral-600 group-hover:text-amber-500 transition-colors">→</span>
-                </div>
-
-                <!-- Layanan 3: Dokumentasi Event & Edukasi -->
-                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH07667.JPG') }}'; activeTitle = 'Dokumentasi Event & Sekolah'"
-                    class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
-                    <div>
-                        <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Dokumentasi Event & Edukasi</h3>
-                        <p class="text-neutral-400 text-sm mt-1">Liputan foto & audio/video acara sekolah, PPG, seminar, dan momen instansi.</p>
-                    </div>
-                    <span class="text-2xl text-neutral-600 group-hover:text-amber-500 transition-colors">→</span>
-                </div>
-
-                <!-- Layanan 4: Pernikahan & Pre-Wedding -->
-                <div @mouseenter="activeImage = '{{ asset('portfolios/IKH07147.JPG') }}'; activeTitle = 'Wedding & Pre-Wedding Sinematik'"
-                    class="p-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-amber-500/50 transition-all cursor-pointer group flex items-center justify-between">
-                    <div>
-                        <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors">Pernikahan & Pre-Wedding</h3>
-                        <p class="text-neutral-400 text-sm mt-1">Liputan akad sakral, resepsi pernikahan, dan konsep foto pra-nikah sinematik.</p>
-                    </div>
-                    <span class="text-2xl text-neutral-600 group-hover:text-amber-500 transition-colors">→</span>
-                </div>
-
-                </div>
-
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-sm h-[400px] rounded-3xl overflow-hidden border border-neutral-800 bg-neutral-900 shadow-2xl">
-                        <img :src="activeImage" :alt="activeTitle" class="w-full h-full object-cover transition-all duration-500 ease-in-out">
-                        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80"></div>
-                        <div class="absolute bottom-6 left-6 right-6">
-                            <span class="text-xs font-bold text-amber-500 tracking-widest uppercase block mb-1">Kategori Utama</span>
-                            <h4 class="text-xl font-bold text-white" x-text="activeTitle"></h4>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ==========================================
-        7. FOLLOW ON INSTAGRAM
-    =========================================== -->
-    <section id="instagram" class="py-24 bg-neutral-900 border-t border-neutral-800 overflow-hidden">
+    <!-- 6. GALERI SOSIAL (FOLLOW ON INSTAGRAM) -->
+    <section id="instagram" class="py-24 bg-neutral-950 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
             <span class="text-amber-500 text-xs font-bold tracking-[0.25em] uppercase block mb-2">GALERI SOSIAL</span>
             <h2 class="text-3xl sm:text-5xl font-bold text-white">Follow On Instagram</h2>
             <a href="https://www.instagram.com/zr.lens_studio/" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline text-sm font-semibold mt-3 inline-block">
-                @zr.lens_studio &bull; Dapatkan update foto wisuda & karya visual harian kami
+                @zr.lens_studio • Dapatkan update foto wisuda & karya visual harian kami
             </a>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
-                
-                <!-- Postingan 1 -->
-                <a href="https://www.instagram.com/p/DghtzbRmKsB/?gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:-rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('portfolios/ig1.jpg') }}" alt="Instagram Wisuda 1" class="w-full h-full object-cover">
+                <a href="https://www.instagram.com/p/DghtzbRmKsB/?gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 h-64 transform sm:-rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
+                    <img src="{{ asset('portfolios/ig1.jpg') }}" alt="Instagram Wisuda 1" loading="lazy" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
                 </a>
 
-                <!-- Postingan 2 -->
-                <a href="https://www.instagram.com/p/DghtzbRmKsB/?cnvx=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('portfolios/ig2.jpg') }}" alt="Instagram Wisuda 2" class="w-full h-full object-cover">
+                <a href="https://www.instagram.com/p/DgrjuS3JRNU/?lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 h-64 transform sm:rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
+                    <img src="{{ asset('portfolios/ig6.jpg') }}" alt="Instagram Wisuda 2" loading="lazy" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
                 </a>
 
-                <!-- Postingan 3 -->
-                <a href="https://www.instagram.com/p/DgfI-6jGEdh/?fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:-rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('portfolios/ig3.jpg') }}" alt="Instagram Post 3" class="w-full h-full object-cover">
+                <a href="https://www.instagram.com/p/DgfI-6jGEdh/?fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 h-64 transform sm:-rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
+                    <img src="{{ asset('portfolios/ig3.jpg') }}" alt="Instagram Post 3" loading="lazy" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
                 </a>
 
-                <!-- Postingan 4 -->
-                <a href="https://www.instagram.com/p/Dgee7_pGO92/?hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('portfolios/ig4.jpg') }}" alt="Instagram Post 4" class="w-full h-full object-cover">
+                <a href="https://www.instagram.com/p/Dgq1ysjo6UA/?gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 h-64 transform sm:rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
+                    <img src="{{ asset('portfolios/ig7.JPG') }}" alt="Instagram Post 4" loading="lazy" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
                 </a>
 
-                <!-- Postingan 5 -->
-                <a href="https://www.instagram.com/p/Dgee7_pGO92/?hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 h-64 transform sm:-rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('portfolios/ig5.jpg') }}" alt="Instagram Post 5" class="w-full h-full object-cover">
+                <a href="https://www.instagram.com/p/Dgee7_pGO92/?hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 h-64 transform sm:-rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
+                    <img src="{{ asset('portfolios/ig4.jpg') }}" alt="Instagram Post 5" loading="lazy" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
                 </a>
-
             </div>
         </div>
     </section>
 
-    <!-- ==========================================
-         8. FOOTER & NEWSLETTER
-    =========================================== -->
+    <!-- 7. FOOTER & NEWSLETTER -->
     <footer class="bg-neutral-950 border-t border-neutral-900 pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
-                
                 <div class="md:col-span-5 space-y-4">
                     <span class="text-2xl font-bold text-white tracking-widest uppercase block">ZR LENS STUDIO</span>
                     <p class="text-neutral-400 text-sm leading-relaxed max-w-sm">
@@ -485,6 +330,7 @@
                     <span class="text-xs font-bold text-amber-500 tracking-widest uppercase block mb-2">Navigasi</span>
                     <a href="#about" class="block text-sm text-neutral-400 hover:text-white transition">Profil Studio</a>
                     <a href="{{ route('gallery') }}" class="block text-sm text-neutral-400 hover:text-white transition">Galeri Portofolio</a>
+                    <a href="{{ route('expertise') }}" class="block text-sm text-neutral-400 hover:text-white transition">Keahlian & Spesialisasi</a>
                     <a href="{{ route('services') }}" class="block text-sm text-neutral-400 hover:text-white transition">Paket Layanan</a>
                     <a href="{{ route('booking.create') }}" class="block text-sm text-neutral-400 hover:text-white transition">Formulir Booking</a>
                 </div>
@@ -497,7 +343,6 @@
                         <button type="submit" class="bg-amber-600 hover:bg-amber-500 text-white px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors">→</button>
                     </form>
                 </div>
-
             </div>
 
             <div class="pt-8 border-t border-neutral-900 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
@@ -521,13 +366,9 @@
         </svg>
     </a>
 
-
-    <!-- ==========================================
-         9. SKRIP INTEGRASI: LENIS + GSAP + MOTION
-    =========================================== -->
+    <!-- SKRIP INTEGRASI: LENIS + GSAP + MOTION -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            
             const lenis = new Lenis({
                 duration: 1.2,
                 easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -535,7 +376,6 @@
             });
 
             gsap.registerPlugin(ScrollTrigger);
-
             lenis.on('scroll', ScrollTrigger.update);
 
             gsap.ticker.add((time) => {
@@ -543,7 +383,6 @@
             });
             gsap.ticker.lagSmoothing(0);
 
-            // ANIMASI GSAP ENTRANCE
             gsap.from('.hero-title', {
                 opacity: 0,
                 y: 50,
@@ -582,7 +421,6 @@
                 ease: 'power3.out'
             });
 
-            // ANIMASI MOTION (Spring Hover)
             if (window.Motion) {
                 const { animate, spring } = window.Motion;
 

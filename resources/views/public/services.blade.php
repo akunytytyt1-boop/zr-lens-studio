@@ -9,6 +9,7 @@
 <body class="font-sans antialiased bg-neutral-950 text-neutral-200 flex flex-col min-h-screen">
 
     <!-- Navigation Bar (Sama dengan Beranda) -->
+     @include('partials.navbar')
     <nav class="fixed w-full z-50 bg-neutral-950/90 backdrop-blur-md border-b border-neutral-900 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
@@ -32,7 +33,7 @@
     </nav>
 
     <!-- Header Section -->
-    <header class="pt-32 pb-16 px-4 text-center bg-gradient-to-b from-neutral-900 to-neutral-950">
+    <header class="pt-36 md:pt-32 pb-16 px-4 text-center bg-gradient-to-b from-neutral-900 to-neutral-950">
         <div class="max-w-3xl mx-auto">
             <span class="text-amber-500 text-sm font-bold tracking-[0.2em] uppercase block mb-4">Investasi Visual Anda</span>
             <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Pilihan Layanan & Paket</h1>

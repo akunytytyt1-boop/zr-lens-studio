@@ -12,11 +12,18 @@ use Illuminate\Support\Facades\Route;
 // 1. HALAMAN PUBLIK (Frontend Klien)
 // ==========================================
 Route::get('/', function () {
-    $portfolios = \App\Models\Portfolio::latest()->take(6)->get();
+    $portfolios = \App\Models\Portfolio::oldest()
+        ->orderBy('id', 'asc')
+        ->take(3)
+        ->get();
+
     return view('welcome', compact('portfolios'));
 })->name('home');
 
 Route::get('/gallery', [PortfolioController::class, 'publicIndex'])->name('gallery');
+Route::get('/keahlian', function () {
+    return view('public.expertise');
+})->name('expertise');
 Route::get('/services', [PackageController::class, 'publicIndex'])->name('services');
 Route::get('/book-now', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/book-now', [BookingController::class, 'store'])->name('booking.store');
@@ -32,7 +39,6 @@ Route::get('/dashboard', function () {
 // 2. HALAMAN ADMIN (Backend CMS)
 // ==========================================
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-    
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('portfolios', PortfolioController::class);
@@ -54,6 +60,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
 Route::post('/midtrans-callback', [MidtransCallbackController::class, 'handleCallback']);
 Route::post('/bookings/{booking}/mark-as-paid', [BookingController::class, 'markAsPaid'])->name('booking.mark-as-paid');
 
