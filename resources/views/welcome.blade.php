@@ -299,7 +299,7 @@
                 </a>
 
                 <a href="https://www.instagram.com/p/Dgq1ysjo6UA/?gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 h-64 transform sm:rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500 shadow-xl">
-                    <img src="{{ asset('portfolios/ig7.JPG') }}" alt="Instagram Post 4" loading="lazy" class="w-full h-full object-cover">
+                    <img src="{{ asset('portfolios/ig7.jpg') }}" alt="Instagram Post 4" loading="lazy" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-white text-2xl font-bold">📷 IG</span>
                     </div>
